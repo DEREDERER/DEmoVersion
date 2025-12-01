@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить код - InfoClass</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">{ }</div>
+                <div class="logo-text">
+                    <h1>InfoClass</h1>
+                    <span>Программирование для школьников</span>
+                </div>
+            </div>
+           <nav>
+    <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="2str.html">Примеры кода</a></li>
+        <li><a href="3str.html">Сохранённое</a></li>
+        <li><a href="4str.html">Добавить код</a></li>
+        <li><a href="community.html">Сообщество</a></li>
+    </ul>
+</nav>
+        </div>
+    </header>
+
+    <section class="add-code-hero">
+        <div class="container">
+            <h2>Поделись своим кодом!</h2>
+            <p>Добавь свою уникальную программу или решение задачи. Покажи другим школьникам, что ты умеешь!</p>
+        </div>
+    </section>
+
+    <section class="add-code-form">
+        <div class="container">
+            <div class="form-container">
+                <form id="addCodeForm">
+                    <div class="form-group">
+                        <label for="codeTitle">Название программы *</label>
+                        <input type="text" id="codeTitle" name="codeTitle" required placeholder="Например: Калькулятор на JavaScript">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="codeDescription">Описание *</label>
+                        <textarea id="codeDescription" name="codeDescription" required placeholder="Опишите, что делает ваша программа, для кого она предназначена..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="programmingLanguage">Язык программирования *</label>
+                        <select id="programmingLanguage" name="programmingLanguage" required>
+                            <option value="">Выберите язык</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="other">Другой</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="codeContent">Код программы *</label>
+                        <div class="code-editor">
+                            <div class="editor-header">
+                                <span id="fileName">program.js</span>
+                                <button type="button" class="copy-editor-btn">Копировать</button>
+                            </div>
+                            <textarea id="codeContent" name="codeContent" required placeholder="Вставьте ваш код здесь..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authorName">Ваше имя или псевдоним *</label>
+                        <input type="text" id="authorName" name="authorName" required placeholder="Как к вам обращаться?">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Сложность</label>
+                        <div class="difficulty-selector">
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="easy">
+                                <span class="difficulty-badge easy">👶 Легко</span>
+                            </label>
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="medium" checked>
+                                <span class="difficulty-badge medium">👍 Средне</span>
+                            </label>
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="hard">
+                                <span class="difficulty-badge hard">🔥 Сложно</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- В форме ЗАМЕНИТЕ form-actions на: -->
+<div class="form-actions">
+    <button type="submit" class="btn btn-primary btn-large">
+        <span>📤</span> Отправить код
+    </button>
+    <button type="button" id="previewBtn" class="btn btn-outline">
+        <span>👁️</span> Предпросмотр
+    </button>
+</div>
+
+<!-- ДОБАВЬТЕ после формы модальное окно успеха: -->
+<div id="successModal" class="modal">
+    <div class="modal-content success-modal">
+        <div class="success-icon">🎉</div>
+        <h2>Код успешно отправлен!</h2>
+        <p>Ваша программа теперь доступна в сообществе. Хотите посмотреть её?</p>
+        <div class="success-actions">
+            <button id="goToCommunityBtn" class="btn btn-primary btn-large">
+                <span>👥</span> Перейти в сообщество
+            </button>
+            <button id="addAnotherBtn" class="btn btn-outline">
+                <span>➕</span> Добавить ещё код
+            </button>
+        </div>
+    </div>
+</div>
+
+    <section class="community-codes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Коды сообщества</h2>
+                <p>Программы, добавленные другими школьниками</p>
+            </div>
+
+            <div class="community-filters">
+                <div class="filter-group">
+                    <label>Сортировка:</label>
+                    <select id="sortCodes">
+                        <option value="newest">Сначала новые</option>
+                        <option value="oldest">Сначала старые</option>
+                        <option value="popular">По популярности</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Язык:</label>
+                    <select id="filterLanguage">
+                        <option value="all">Все языки</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="communityCodesList" class="community-grid">
+                <!-- Коды будут загружаться здесь -->
+            </div>
+
+            <div id="communityEmpty" class="empty-state">
+                <h3>Пока никто не добавил код</h3>
+                <p>Станьте первым, кто поделится своей программой!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="logo">
+                        <div class="logo-icon">{ }</div>
+                        <div class="logo-text">
+                            <h1>InfoClass</h1>
+                            <span>Программирование для школьников</span>
+                        </div>
+                    </div>
+                    <p>Помощь в изучении программирования для учащихся 7-9 классов</p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="index.html">Главная</a>
+                    <a href="2str.html">Примеры кода</a>
+                    <a href="3str.html">Сохранённое</a>
+                    <a href="4str.html">Добавить код</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 InfoClass - Программирование для школьников. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно предпросмотра -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="previewContent">
+                <!-- Контент предпросмотра -->
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script src="script.js"></script>
+</body>
+</html>
